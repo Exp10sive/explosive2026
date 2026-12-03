@@ -1,5 +1,6 @@
 var express = require('express');
 var router = express.Router();
+var Explosive = require('../models/explosive').Explosive;
 
 /* GET explosives listing. */
 router.get('/', function(req, res, next) {
@@ -7,8 +8,24 @@ router.get('/', function(req, res, next) {
 });
 
 /* Страница конкретного взрывчатого вещества */
-router.get('/:nick', function(req, res, next) {
-  res.send(req.params.nick);
+router.get('/:nick', async function(req, res, next) {
+  try {
+    var items = await Explosive.find({ nick: req.params.nick });
+    
+    if (!items.length) {
+      return next(new Error("Нет такого элемента в базе Explosive"));
+    }
+
+    var item = items[0];
+    
+    res.render('explosive', {
+      title: item.title,
+      picture: item.avatar,
+      desc: item.desc
+    });
+  } catch (err) {
+    next(err);
+  }
 });
 
 module.exports = router;
