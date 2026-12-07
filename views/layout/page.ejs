@@ -12,17 +12,17 @@
       <span class="navbar-toggler-icon"></span>
     </button>
     <div class="collapse navbar-collapse" id="navbarNav">
-      <ul class="navbar-nav">
-        <li class="nav-item">
-  <a class="nav-link" href="/explosives/dynamite">Dynamite</a>
-</li>
-<li class="nav-item">
-  <a class="nav-link" href="/explosives/tnt">TNT</a>
-</li>
-<li class="nav-item">
-  <a class="nav-link" href="/explosives/c4">C4</a>
-</li>
-      </ul>
+      <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+  <% if (typeof nav == 'object' && nav) {
+    nav.forEach(function(item) {
+  %>
+    <li class="nav-item">
+      <a class="nav-link" href="/explosives/<%= item.nick %>"><%= item.title %></a>
+    </li>
+  <%
+    })
+  } %>
+</ul>
     </div>
   </div>
 </nav>
