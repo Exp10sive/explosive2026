@@ -3,9 +3,8 @@ var router = express.Router();
 
 /* GET home page. */
 router.get('/', function(req, res, next) {
-  res.cookie('greeting', 'Hi from Explosive!').render('index', { 
-    title: 'Explosive 2026' 
-  });
+  req.session.greeting = "Hi!!!";
+  res.render('index', { title: 'Express' });
 });
 
 module.exports = router;

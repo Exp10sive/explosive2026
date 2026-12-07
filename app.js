@@ -4,6 +4,7 @@ var path = require('path');
 var cookieParser = require('cookie-parser');
 var logger = require('morgan');
 var session = require('express-session');
+const { MongoStore } = require('connect-mongo');
 
 var mongoose = require('mongoose');
 mongoose.connect('mongodb://localhost/explosive2026');
@@ -14,7 +15,6 @@ var explosivesRouter = require('./routes/explosives');
 
 var app = express();
 
-// view engine setup
 app.engine('ejs',require('ejs-locals'));
 app.set('views', path.join(__dirname, 'views'));
 app.set('view engine', 'ejs');
@@ -25,12 +25,14 @@ app.use(express.urlencoded({ extended: false }));
 app.use(cookieParser());
 app.use(express.static(path.join(__dirname, 'public')));
 
+
 app.use(session({
-  secret: 'Explosive2026',
-  cookie: { maxAge: 60 * 1000 }, // 1 минута
+  secret: "Explosive",
+  cookie: { maxAge: 60 * 1000 },
   proxy: true,
   resave: true,
-  saveUninitialized: true
+  saveUninitialized: true,
+  store: MongoStore.create({ mongoUrl: 'mongodb://localhost/explosive2026' })
 }));
 
 app.use('/', indexRouter);
