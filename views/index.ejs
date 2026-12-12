@@ -1,5 +1,11 @@
 <% layout('./layout/page.ejs') %>
 
+<% if (user) { %>
+  <h2>Привет, <%= user.username %>!</h2>
+<% } else { %>
+  <h2>Привет, незалогиненный пользователь</h2>
+<% } %>
+
 <h1><%= title %></h1>
 <p>Welcome to <%= title %></p>
 <p>Счетчик: <%= counter %></p>
