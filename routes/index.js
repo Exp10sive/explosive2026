@@ -54,5 +54,11 @@ router.post('/logreg', async function(req, res, next) {
   }
 });
 
+/* POST logout */
+router.post('/logout', function(req, res, next) {
+  req.session.destroy(function(err) {
+    res.redirect('/');
+  });
+});
 
 module.exports = router;
