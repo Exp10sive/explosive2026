@@ -1,6 +1,7 @@
 var express = require('express');
 var router = express.Router();
 var Explosive = require('../models/explosive').Explosive;
+var checkAuth = require('../middlewares/checkAuth');
 
 /* GET explosives listing. */
 router.get('/', function(req, res, next) {
@@ -8,7 +9,7 @@ router.get('/', function(req, res, next) {
 });
 
 /* Страница конкретного взрывчатого вещества */
-router.get('/:nick', async function(req, res, next) {
+router.get('/:nick', checkAuth, async function(req, res, next) {
   try {
     var items = await Explosive.find({ nick: req.params.nick });
     
@@ -27,5 +28,6 @@ router.get('/:nick', async function(req, res, next) {
     next(err);
   }
 });
+
 
 module.exports = router;
